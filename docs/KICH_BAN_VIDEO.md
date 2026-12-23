@@ -1,6 +1,6 @@
 # Kịch bản video (khoảng 8 phút)
 
-Chuẩn bị: mở `slides/index.html` (phím mũi tên để chuyển), chạy sẵn `uvicorn api.main:app --port 8000`, mở http://localhost:8000. Nói bằng lời của bạn, phần dưới là ý chính.
+Chuẩn bị: mở `slides/index.html` (phím mũi tên để chuyển), chạy sẵn `uvicorn api.main:app --port 8010`, mở http://localhost:8010. Nói bằng lời của bạn, phần dưới là ý chính.
 
 | Thời gian | Slide | Ý cần nói |
 |---|---|---|
