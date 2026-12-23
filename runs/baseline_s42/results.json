@@ -1,0 +1,32 @@
+{
+  "run": "baseline_s42",
+  "best_epoch": 12,
+  "threshold": 0.5,
+  "min_area": 8,
+  "val": {
+    "dice_macro": 0.4178613887264239,
+    "iou_macro": 0.3011353456104859,
+    "dice_pooled": 0.7002835545750012,
+    "iou_pooled": 0.5387971792155121,
+    "defect_recall": 0.7692307692307693,
+    "false_per_image": 0.36,
+    "image_recall": 0.8181818181818182,
+    "clean_flagged": 0.10714285714285714,
+    "image_f1": 0.8372093023255814,
+    "n_defect_images": 22,
+    "n_clean_images": 28
+  },
+  "test": {
+    "dice_macro": 0.28664946194970237,
+    "iou_macro": 0.20395246108518322,
+    "dice_pooled": 0.3715671168313242,
+    "iou_pooled": 0.22817465839200735,
+    "defect_recall": 0.625,
+    "false_per_image": 0.4,
+    "image_recall": 0.8181818181818182,
+    "clean_flagged": 0.10714285714285714,
+    "image_f1": 0.8372093023255814,
+    "n_defect_images": 22,
+    "n_clean_images": 28
+  }
+}

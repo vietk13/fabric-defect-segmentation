@@ -1,0 +1,32 @@
+{
+  "run": "improved_s42",
+  "best_epoch": 13,
+  "threshold": 0.9,
+  "min_area": 0,
+  "val": {
+    "dice_macro": 0.33278391186796213,
+    "iou_macro": 0.22271753308887965,
+    "dice_pooled": 0.09835701721774932,
+    "iou_pooled": 0.05172212560837545,
+    "defect_recall": 0.8846153846153846,
+    "false_per_image": 5.66,
+    "image_recall": 0.9545454545454546,
+    "clean_flagged": 0.8214285714285714,
+    "image_f1": 0.6363636363636364,
+    "n_defect_images": 22,
+    "n_clean_images": 28
+  },
+  "test": {
+    "dice_macro": 0.3427477035516351,
+    "iou_macro": 0.2370901794773264,
+    "dice_pooled": 0.32705431754874653,
+    "iou_pooled": 0.1954960767581743,
+    "defect_recall": 0.875,
+    "false_per_image": 8.54,
+    "image_recall": 1.0,
+    "clean_flagged": 0.75,
+    "image_f1": 0.676923076923077,
+    "n_defect_images": 22,
+    "n_clean_images": 28
+  }
+}

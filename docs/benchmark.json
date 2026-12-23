@@ -1,0 +1,65 @@
+{
+  "cpu_threads": 1,
+  "cpu_count": 2,
+  "input": "256x4096",
+  "preprocess_ms": 39.42259952000313,
+  "backends": {
+    "PyTorch FP32": {
+      "p50_ms": 1042.3226984994471,
+      "p95_ms": 1108.085539300373,
+      "strips_per_s": 0.9593957815939574,
+      "size_mb": 9.760893,
+      "test": {
+        "dice_macro": 0.4545361645323576,
+        "iou_macro": 0.3297337722211988,
+        "dice_pooled": 0.40619397823355874,
+        "iou_pooled": 0.2548578513860597,
+        "defect_recall": 0.8333333333333334,
+        "false_per_image": 0.24,
+        "image_recall": 0.9090909090909091,
+        "clean_flagged": 0.10714285714285714,
+        "image_f1": 0.8888888888888888,
+        "n_defect_images": 22,
+        "n_clean_images": 28
+      }
+    },
+    "ONNX FP32": {
+      "p50_ms": 604.4015654997565,
+      "p95_ms": 616.503279400149,
+      "strips_per_s": 1.6545291360606227,
+      "size_mb": 9.503282,
+      "test": {
+        "dice_macro": 0.4545361645323576,
+        "iou_macro": 0.3297337722211988,
+        "dice_pooled": 0.40619397823355874,
+        "iou_pooled": 0.2548578513860597,
+        "defect_recall": 0.8333333333333334,
+        "false_per_image": 0.24,
+        "image_recall": 0.9090909090909091,
+        "clean_flagged": 0.10714285714285714,
+        "image_f1": 0.8888888888888888,
+        "n_defect_images": 22,
+        "n_clean_images": 28
+      }
+    },
+    "ONNX INT8": {
+      "p50_ms": 282.3948775003373,
+      "p95_ms": 305.78367830130446,
+      "strips_per_s": 3.541140720581256,
+      "size_mb": 2.773202,
+      "test": {
+        "dice_macro": 0.45759166397407186,
+        "iou_macro": 0.33160335276600356,
+        "dice_pooled": 0.4080252155265468,
+        "iou_pooled": 0.2563013054641449,
+        "defect_recall": 0.8333333333333334,
+        "false_per_image": 0.22,
+        "image_recall": 0.9090909090909091,
+        "clean_flagged": 0.07142857142857142,
+        "image_f1": 0.9090909090909091,
+        "n_defect_images": 22,
+        "n_clean_images": 28
+      }
+    }
+  }
+}

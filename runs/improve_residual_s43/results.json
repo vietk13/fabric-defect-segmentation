@@ -1,0 +1,32 @@
+{
+  "run": "improve_residual_s43",
+  "best_epoch": 14,
+  "threshold": 0.3,
+  "min_area": 8,
+  "val": {
+    "dice_macro": 0.4661511025247988,
+    "iou_macro": 0.33171585604857107,
+    "dice_pooled": 0.577844087406804,
+    "iou_pooled": 0.40631556799784924,
+    "defect_recall": 0.8076923076923077,
+    "false_per_image": 0.52,
+    "image_recall": 0.8636363636363636,
+    "clean_flagged": 0.14285714285714285,
+    "image_f1": 0.8444444444444444,
+    "n_defect_images": 22,
+    "n_clean_images": 28
+  },
+  "test": {
+    "dice_macro": 0.39300960801090984,
+    "iou_macro": 0.2805805404403203,
+    "dice_pooled": 0.3986724114306594,
+    "iou_pooled": 0.24896368130823351,
+    "defect_recall": 0.7916666666666666,
+    "false_per_image": 0.18,
+    "image_recall": 0.8636363636363636,
+    "clean_flagged": 0.07142857142857142,
+    "image_f1": 0.8837209302325582,
+    "n_defect_images": 22,
+    "n_clean_images": 28
+  }
+}

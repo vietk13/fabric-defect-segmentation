@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 330" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#44555d"/></marker></defs>
+<rect width="1180" height="330" fill="#fff"/>
+<g fill="none" stroke="#44555d" stroke-width="1.6" marker-end="url(#a)">
+<path d="M190 80H226"/><path d="M416 80H452"/><path d="M642 80H678"/><path d="M868 80H904"/>
+<path d="M1000 122V206"/><path d="M904 248H868"/><path d="M678 248H642"/><path d="M452 248H416"/><path d="M226 248H190"/></g>
+<g fill="#eef5f4" stroke="#0b6b63" stroke-width="1.4">
+<rect x="10" y="38" width="180" height="84" rx="6"/><rect x="230" y="38" width="186" height="84" rx="6"/><rect x="456" y="38" width="186" height="84" rx="6"/><rect x="682" y="38" width="186" height="84" rx="6"/><rect x="908" y="38" width="186" height="84" rx="6"/></g>
+<g fill="#fdf3ec" stroke="#c4622d" stroke-width="1.4">
+<rect x="908" y="206" width="186" height="84" rx="6"/><rect x="682" y="206" width="186" height="84" rx="6"/><rect x="456" y="206" width="186" height="84" rx="6"/><rect x="230" y="206" width="186" height="84" rx="6"/><rect x="10" y="206" width="180" height="84" rx="6"/></g>
+<text x="10" y="24" font-weight="600" fill="#0b6b63">Huấn luyện</text><text x="10" y="196" font-weight="600" fill="#c4622d">Phục vụ</text>
+<g text-anchor="middle" fill="#17242b">
+<g font-weight="600"><text x="100" y="74">AITEX</text><text x="323" y="74">Chia theo ảnh</text><text x="549" y="74">Huấn luyện U-Net</text><text x="775" y="74">Phân tích lỗi (val)</text><text x="1001" y="74">Đánh giá (test)</text>
+<text x="1001" y="242">Export ONNX</text><text x="775" y="242">FastAPI /predict</text><text x="549" y="242">Tiền xử lý</text><text x="323" y="242">Suy luận + hậu xử lý</text><text x="100" y="242">Web demo</text></g>
+<g font-size="13" fill="#44555d"><text x="100" y="98">245 ảnh 4096x256</text><text x="323" y="98">60/20/20, seed 42</text><text x="549" y="98">crop 256, log từng epoch</text><text x="775" y="98">Grad-CAM, rồi cải tiến</text><text x="1001" y="98">Dice/IoU, bắt lỗi, báo nhầm</text>
+<text x="1001" y="266">so khớp số học, INT8</text><text x="775" y="266">nhận ảnh</text><text x="549" y="266">chuẩn hoá, khử hoạ tiết</text><text x="323" y="266">ngưỡng, gộp cụm, tính điểm</text><text x="100" y="266">vùng lỗi, bảng lỗi</text></g></g>
+<path d="M775 38V14H549V34" fill="none" stroke="#a8325e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/><text x="662" y="30" text-anchor="middle" font-size="13" fill="#a8325e">vòng cải tiến</text>
+</svg>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phân vùng lỗi vải</title>
+<style>
+:root{--ink:#17242b;--mute:#54646c;--acc:#0b6b63;--warm:#c4622d;--line:#d5dde0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#dfe5e6;overflow:hidden;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+section{position:absolute;inset:0;background:#fff;padding:52px 64px 44px;display:none;flex-direction:column;gap:22px}
+section.on{display:flex}
+h1{font-size:60px;line-height:1.1;letter-spacing:-.02em;max-width:900px}
+h2{font-size:36px;line-height:1.2;letter-spacing:-.01em}
+p,li,td,th{font-size:25px;line-height:1.45}
+ul{padding-left:24px;display:grid;gap:12px}
+.cols{display:grid;gap:40px;flex:1;min-height:0;align-items:center}
+img{max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto}
+.fig{min-height:0;height:100%;display:flex}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:21px}th:first-child,td:first-child{text-align:left}
+tr.win td{font-weight:700;color:var(--acc)}
+.n{position:absolute;right:28px;bottom:18px;font-size:16px;color:var(--mute)}
+#title{background:#10312e;color:#fff;justify-content:center}
+#title p{color:#c5dbd8}
+@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#deck{position:static;transform:none!important;height:auto}section{display:flex;position:relative;height:720px;break-after:page}}
+</style>
+<div id="deck">
+<section id="title"><h1>Tìm lỗi trên vải dệt bằng segmentation</h1><p>Mini project cuối module Computer Vision<br>AI Engineer K08</p></section>
+
+<section><h2>Vải lỗi lọt vào khâu cắt thì sửa rất tốn</h2><div class="cols" style="grid-template-columns:1fr 1fr">
+<ul><li><b>Người dùng:</b> nhân viên kiểm vải và QC trước khi cắt.</li><li><b>Cần biết:</b> lỗi ở đâu, dài bao nhiêu, để né khi cắt và tính điểm vải.</li><li><b>Vì vậy chọn segmentation:</b> nhiều lỗi là đường mảnh và chéo, khung chữ nhật chứa phần lớn vải tốt.</li></ul>
+<table><tr><th>Metric</th><th style="text-align:left">Vì sao</th></tr><tr><td>Dice theo ảnh</td><td style="text-align:left">Lỗi nhỏ nặng ngang lỗi lớn</td></tr><tr><td>Tỉ lệ bắt lỗi</td><td style="text-align:left">Bỏ sót là đắt nhất</td></tr><tr><td>Báo nhầm mỗi ảnh</td><td style="text-align:left">Báo nhầm nhiều thì không ai tin</td></tr></table></div></section>
+
+<section><h2>Chỉ 0,19% pixel là lỗi, và 43/104 ảnh có lỗi dưới 50 px</h2><div class="fig" style="flex:1"><img src="../docs/figures/data_overview.png" alt="Phân bố loại lỗi và diện tích lỗi"></div>
+<p>AITEX: 245 ảnh vải thật 4096x256. Chia theo ảnh 145 / 50 / 50 để crop cùng dải vải không lọt sang tập khác. Một nửa số crop khi train lấy quanh vùng lỗi.</p></section>
+
+<section><h2>U-Net nhẹ, và trọng số ImageNet quyết định phần lớn kết quả</h2><div class="cols" style="grid-template-columns:1.6fr 1fr;gap:28px">
+<div class="fig"><img src="../docs/figures/architecture.svg" alt="Kiến trúc U-Net MobileNetV2"></div>
+<div style="display:grid;gap:20px"><table><tr><th>Test, seed 42</th><th>Dice</th><th>Bắt lỗi</th></tr><tr class="win"><td>Baseline</td><td>0,287</td><td>62,5%</td></tr><tr><td>Chỉ dùng BCE</td><td>0,254</td><td>58,3%</td></tr><tr><td>Bỏ ImageNet</td><td>0,030</td><td>41,7%</td></tr></table>
+<p>MobileNetV2 vì chỉ có 60 ảnh lỗi để train và phải chạy trên CPU. Mỗi lần chỉ đổi một biến, cùng 15 epoch.</p></div></div></section>
+
+<section><h2>Baseline sai theo ba kiểu lặp lại</h2><div class="cols" style="grid-template-columns:1.5fr 1fr;gap:28px">
+<div class="fig"><img src="../docs/figures/errors_slide.png" alt="Ba ca lỗi kèm Grad-CAM"></div>
+<ul><li><b>Bỏ sót:</b> hoạ tiết dệt che lỗi nhạt. Grad-CAM sáng khắp nền.</li><li><b>Tô quá tay:</b> với lỗi dưới 50 px, vùng dự đoán gấp 3,1 lần lỗi thật.</li><li><b>Báo nhầm:</b> đốm giả ở mép trên và mép dưới ảnh.</li></ul></div></section>
+
+<section><h2>Ý tưởng riêng: xoá hoạ tiết lặp để lỗi lộ ra</h2><div class="fig" style="flex:1"><img src="../docs/figures/residual_demo.png" alt="Ảnh gốc, kênh khử hoạ tiết và mask"></div>
+<p>Vải dệt lặp đều nên thành các đỉnh nhọn trong phổ Fourier. Xoá các đỉnh đó, biến đổi ngược, rồi đưa vào mạng làm kênh thứ hai.</p></section>
+
+<section><h2>Bắt lỗi tăng từ 65,3% lên 81,9%, lặp lại trên 3 seed</h2><div class="cols" style="grid-template-columns:1.35fr 1fr">
+<div style="display:grid;gap:26px"><table><tr><th>Test, 3 seed</th><th>Dice</th><th>Bắt lỗi</th><th>Báo nhầm/ảnh</th></tr><tr><td>Trước</td><td>0,315 ± 0,026</td><td>65,3%</td><td>0,26</td></tr><tr class="win"><td>Sau</td><td>0,437 ± 0,038</td><td>81,9%</td><td>0,27</td></tr></table>
+<p>Với seed 42, lỗi dưới 50 px từ bắt được 6/11 lên 11/11.</p></div>
+<ul><li><b>Đã thử và bỏ:</b> Dice tính riêng từng crop. Báo nhầm trên val tăng từ 0,36 lên 1,64 vì crop sạch mất phần phạt.</li><li><b>Cái giá:</b> ảnh sạch bị báo nhầm tăng từ 6,0% lên 11,9%.</li></ul></div></section>
+
+<section><h2>INT8 nhanh hơn 3,7 lần mà không giảm độ chính xác</h2><div class="cols" style="grid-template-columns:1.35fr 1fr">
+<table><tr><th>1 luồng CPU</th><th>p50</th><th>Kích thước</th><th>Dice test</th></tr><tr><td>PyTorch</td><td>1042 ms</td><td>9,8 MB</td><td>0,455</td></tr><tr><td>ONNX FP32</td><td>604 ms</td><td>9,5 MB</td><td>0,455</td></tr><tr class="win"><td>ONNX INT8</td><td>282 ms</td><td>2,8 MB</td><td>0,458</td></tr></table>
+<ul><li>Export khớp bản gốc: 0 trong 10,5 triệu pixel đổi nhãn.</li><li>FastAPI trả vị trí, chiều dài và điểm theo hệ 4 điểm.</li><li>API chạy không cần PyTorch.</li></ul></div>
+<div class="fig" style="height:215px"><img src="../docs/figures/pipeline.svg" alt="Luồng xử lý end-to-end"></div></section>
+
+<section><h2>Điểm còn yếu và việc làm tiếp</h2><div class="cols" style="grid-template-columns:1fr 1fr;align-items:start;padding-top:20px">
+<div style="display:grid;gap:16px"><p><b>Còn yếu</b></p><ul><li>Lỗi nhạt cỡ 50 đến 1000 px mới bắt được 3/7.</li><li>Ba loại lỗi chỉ có 1 ảnh, test không đo được.</li><li>Test nhỏ: 24 vùng lỗi, mỗi vùng khoảng 4 điểm phần trăm.</li><li>Một số nhãn AITEX có vẻ thiếu.</li></ul></div>
+<div style="display:grid;gap:16px"><p><b>Làm tiếp</b></p><ul><li>Che phần nền ngoài biên vải trước khi chuẩn hoá.</li><li>Đệm phản chiếu ở mép trên và dưới.</li><li>Dán lỗi hiếm sang vải sạch để có thêm mẫu.</li><li>Chụp vải bằng camera thật, hiệu chuẩn mm/pixel.</li></ul></div></div></section>
+</div>
+<script>
+const S=[...document.querySelectorAll("section")],D=document.getElementById("deck");let i=Math.min(S.length,Math.max(1,+location.hash.slice(1)||1))-1;
+S.forEach((s,k)=>{if(k){const n=document.createElement("span");n.className="n";n.textContent=k+1;s.append(n)}});
+const show=k=>{i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>s.classList.toggle("on",j===i));history.replaceState(0,"","#"+(i+1))};
+const fit=()=>{const z=Math.min(innerWidth/1280,innerHeight/720);D.style.transform=`scale(${z}) translate(-50%,-50%)`};
+addEventListener("resize",fit);addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key))show(i+1);if(["ArrowLeft","PageUp"].includes(e.key))show(i-1)});
+addEventListener("click",e=>show(i+(e.clientX<innerWidth/3?-1:1)));fit();show(i);
+</script></html>

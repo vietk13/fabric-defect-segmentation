@@ -1,0 +1,32 @@
+{
+  "run": "ablation_scratch_s42",
+  "best_epoch": 3,
+  "threshold": 0.3,
+  "min_area": 16,
+  "val": {
+    "dice_macro": 0.07285329641537502,
+    "iou_macro": 0.04595794814192105,
+    "dice_pooled": 0.006255684640414516,
+    "iou_pooled": 0.0031376564147275123,
+    "defect_recall": 0.6538461538461539,
+    "false_per_image": 8.96,
+    "image_recall": 1.0,
+    "clean_flagged": 0.9642857142857143,
+    "image_f1": 0.6197183098591549,
+    "n_defect_images": 22,
+    "n_clean_images": 28
+  },
+  "test": {
+    "dice_macro": 0.029855515803653917,
+    "iou_macro": 0.01641649605827224,
+    "dice_pooled": 0.002953220542513275,
+    "iou_pooled": 0.0014787938734792884,
+    "defect_recall": 0.4166666666666667,
+    "false_per_image": 9.9,
+    "image_recall": 0.8181818181818182,
+    "clean_flagged": 1.0,
+    "image_f1": 0.5294117647058824,
+    "n_defect_images": 22,
+    "n_clean_images": 28
+  }
+}

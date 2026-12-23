@@ -1,0 +1,11 @@
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+runs/*/probs.npz
+runs/*.log
+runs/*/best.pt
+!runs/improve_residual_s42/best.pt
+/*.data
+/sym_shape_infer_temp.onnx

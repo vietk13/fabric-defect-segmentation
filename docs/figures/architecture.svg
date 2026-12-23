@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#44555d"/></marker></defs>
+<rect width="1180" height="520" fill="#fff"/>
+<text x="330" y="26" font-weight="600" fill="#0b6b63" text-anchor="middle">Encoder MobileNetV2 (ImageNet)</text><text x="800" y="26" font-weight="600" fill="#c4622d" text-anchor="middle">Decoder</text>
+<rect x="225" y="44" width="210" height="46" rx="5" fill="#eef5f4" stroke="#0b6b63" stroke-width="1.4"/><text x="330.0" y="63" text-anchor="middle" font-weight="600" fill="#17242b">stem: conv 3x3</text><text x="330.0" y="81" text-anchor="middle" font-size="12.5" fill="#44555d">8 kênh, 1/1</text>
+<rect x="225" y="120" width="210" height="46" rx="5" fill="#eef5f4" stroke="#0b6b63" stroke-width="1.4"/><text x="330.0" y="139" text-anchor="middle" font-weight="600" fill="#17242b">f1</text><text x="330.0" y="157" text-anchor="middle" font-size="12.5" fill="#44555d">16 kênh, 1/2</text>
+<rect x="225" y="196" width="210" height="46" rx="5" fill="#eef5f4" stroke="#0b6b63" stroke-width="1.4"/><text x="330.0" y="215" text-anchor="middle" font-weight="600" fill="#17242b">f2</text><text x="330.0" y="233" text-anchor="middle" font-size="12.5" fill="#44555d">24 kênh, 1/4</text>
+<rect x="225" y="272" width="210" height="46" rx="5" fill="#eef5f4" stroke="#0b6b63" stroke-width="1.4"/><text x="330.0" y="291" text-anchor="middle" font-weight="600" fill="#17242b">f3</text><text x="330.0" y="309" text-anchor="middle" font-size="12.5" fill="#44555d">32 kênh, 1/8</text>
+<rect x="225" y="348" width="210" height="46" rx="5" fill="#eef5f4" stroke="#0b6b63" stroke-width="1.4"/><text x="330.0" y="367" text-anchor="middle" font-weight="600" fill="#17242b">f4</text><text x="330.0" y="385" text-anchor="middle" font-size="12.5" fill="#44555d">96 kênh, 1/16</text>
+<rect x="225" y="424" width="210" height="46" rx="5" fill="#eef5f4" stroke="#0b6b63" stroke-width="1.4"/><text x="330.0" y="443" text-anchor="middle" font-weight="600" fill="#17242b">f5</text><text x="330.0" y="461" text-anchor="middle" font-size="12.5" fill="#44555d">320 kênh, 1/32</text>
+<rect x="695" y="44" width="210" height="46" rx="5" fill="#fdf3ec" stroke="#c4622d" stroke-width="1.4"/><text x="800.0" y="63" text-anchor="middle" font-weight="600" fill="#17242b">up0: 1 conv</text><text x="800.0" y="81" text-anchor="middle" font-size="12.5" fill="#44555d">16 kênh, 1/1</text>
+<rect x="695" y="120" width="210" height="46" rx="5" fill="#fdf3ec" stroke="#c4622d" stroke-width="1.4"/><text x="800.0" y="139" text-anchor="middle" font-weight="600" fill="#17242b">up1: 2 conv</text><text x="800.0" y="157" text-anchor="middle" font-size="12.5" fill="#44555d">24 kênh, 1/2</text>
+<rect x="695" y="196" width="210" height="46" rx="5" fill="#fdf3ec" stroke="#c4622d" stroke-width="1.4"/><text x="800.0" y="215" text-anchor="middle" font-weight="600" fill="#17242b">up2: 2 conv</text><text x="800.0" y="233" text-anchor="middle" font-size="12.5" fill="#44555d">32 kênh, 1/4</text>
+<rect x="695" y="272" width="210" height="46" rx="5" fill="#fdf3ec" stroke="#c4622d" stroke-width="1.4"/><text x="800.0" y="291" text-anchor="middle" font-weight="600" fill="#17242b">up3: 2 conv</text><text x="800.0" y="309" text-anchor="middle" font-size="12.5" fill="#44555d">48 kênh, 1/8</text>
+<rect x="695" y="348" width="210" height="46" rx="5" fill="#fdf3ec" stroke="#c4622d" stroke-width="1.4"/><text x="800.0" y="367" text-anchor="middle" font-weight="600" fill="#17242b">up4: 2 conv</text><text x="800.0" y="385" text-anchor="middle" font-size="12.5" fill="#44555d">96 kênh, 1/16</text>
+<path d="M435 67H691" fill="none" stroke="#44555d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M435 143H691" fill="none" stroke="#44555d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M435 219H691" fill="none" stroke="#44555d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M435 295H691" fill="none" stroke="#44555d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M435 371H691" fill="none" stroke="#44555d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="565" y="59" text-anchor="middle" font-size="12.5" fill="#44555d">skip (nối kênh)</text>
+<path d="M330.0 166V193" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M330.0 242V269" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M330.0 318V345" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M330.0 394V421" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M800.0 120V93" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M800.0 196V169" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M800.0 272V245" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M800.0 348V321" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<text x="810.0" y="109" font-size="12.5" fill="#44555d">phóng to x2</text>
+<path d="M435 447H800.0V397" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<rect x="10" y="44" width="165" height="122" rx="5" fill="#f4f4f6" stroke="#4a5fa5" stroke-width="1.4"/>
+<text x="92" y="70" text-anchor="middle" font-size="14" font-weight="600" fill="#17242b">Đầu vào</text>
+<text x="92" y="95" text-anchor="middle" font-size="12.5"  fill="#17242b">kênh 1: ảnh xám</text>
+<text x="92" y="120" text-anchor="middle" font-size="12.5"  fill="#17242b">kênh 2: khử hoạ tiết</text>
+<text x="92" y="145" text-anchor="middle" font-size="12.5"  fill="#17242b">(kênh 2 là tuỳ chọn)</text>
+<path d="M175 67H221" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M175 143H221" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+<rect x="965" y="44" width="200" height="46" rx="5" fill="#f4f4f6" stroke="#4a5fa5" stroke-width="1.4"/><text x="1065" y="63" text-anchor="middle" font-weight="600">head: conv 1x1</text><text x="1065" y="81" text-anchor="middle" font-size="12.5" fill="#44555d">logit lỗi từng pixel</text>
+<path d="M905 67H961" fill="none" stroke="#44555d" stroke-width="1.5"  marker-end="url(#a)"/>
+</svg>

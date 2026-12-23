@@ -1,0 +1,14 @@
+{
+  "pretrained": true,
+  "loss": "bce_dice",
+  "residual": false,
+  "p_defect": 0.5,
+  "paste_prob": 0.0,
+  "small_power": 0.0,
+  "epochs": 15,
+  "crops_per_epoch": 320,
+  "batch_size": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "seed": 44
+}

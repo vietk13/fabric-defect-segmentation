@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm lỗi vải</title>
+<style>
+:root{--ink:#17242b;--mute:#5b6b73;--line:#d5dde0;--bg:#f3f6f6;--card:#fff;--acc:#0b6b63;--bad:#b3261e;--ok:#1b7a3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:1200px;margin:auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px} p.sub{margin:0 0 20px;color:var(--mute)}
+.bar,.out{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:18px;align-items:end}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,input,button{font:inherit;color:var(--ink)}
+select,input[type=number]{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+input[type=number]{width:110px}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:9px 18px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #7cc4bd;outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:12px}
+.verdict{font-size:30px;font-weight:700}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.strip{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#222}
+.strip img{display:block;height:256px;max-width:none}
+.strip+p{margin:6px 0 14px;font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{font-size:14px;color:var(--mute);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:#edf5f4}
+#msg{color:var(--bad)}
+</style>
+<main>
+<h1>Kiểm lỗi vải</h1>
+<p class="sub">Chọn một dải vải trong tập test hoặc tải ảnh lên. Vùng đỏ là vùng model cho là lỗi.</p>
+<form class="bar" id="f">
+  <label>Ảnh mẫu (tập test)<select id="s"><option value="">Không dùng</option></select></label>
+  <label>Hoặc tải ảnh lên<input type="file" id="file" accept="image/*"></label>
+  <label><span>Ngưỡng: <b id="tv"></b></span><input type="range" id="t" min="0.05" max="0.95" step="0.05"></label>
+  <label title="Cần hiệu chuẩn theo camera thật">mm trên mỗi pixel<input type="number" id="mm" value="0.2" min="0.01" max="10" step="0.01"></label>
+  <button id="go">Kiểm tra</button><span id="msg" role="alert"></span>
+</form>
+<section class="out" id="out" hidden>
+  <div class="head"><span class="verdict" id="v"></span><span id="sum"></span><span id="tm" style="color:var(--mute)"></span></div>
+  <div class="strip" id="st"><img id="im" alt="Dải vải với vùng lỗi tô đỏ"></div>
+  <p>Kéo ngang để xem hết dải, hoặc bấm một dòng để nhảy tới lỗi đó.</p>
+  <table><thead><tr><th>Lỗi</th><th>Vị trí x, y</th><th>Diện tích (px)</th><th>Dài (mm)</th><th>Tin cậy</th><th>Điểm (hệ 4 điểm)</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const names={"000":"vải sạch","002":"đứt sợi dọc","006":"đứt sợi","010":"đứt sợi ngang","016":"xoăn sợi ngang","019":"xơ vón","022":"rách biên","023":"nếp gấp","025":"vón sợi dọc","030":"kết xơ"};
+$("t").oninput=()=>$("tv").textContent=(+$("t").value).toFixed(2);
+fetch("/health").then(r=>r.json()).then(h=>{$("t").value=h.threshold;$("t").oninput()});
+fetch("/samples").then(r=>r.json()).then(a=>a.forEach(x=>$("s").add(new Option(`${x.id} (${names[x.code]||x.code})`,x.id))));
+$("s").onchange=()=>{$("file").value=""};$("file").onchange=()=>{$("s").value=""};
+$("f").onsubmit=async e=>{
+  e.preventDefault();$("msg").textContent="";
+  let blob=$("file").files[0];
+  if(!blob&&!$("s").value){$("msg").textContent="Hãy chọn ảnh mẫu hoặc tải ảnh lên.";return}
+  $("go").disabled=true;$("go").textContent="Đang kiểm tra…";
+  try{
+    if(!blob)blob=await(await fetch("/samples/"+$("s").value)).blob();
+    const d=new FormData();d.append("file",blob,"img.png");
+    const r=await fetch(`/predict?threshold=${$("t").value}&mm_per_px=${$("mm").value}`,{method:"POST",body:d});
+    const j=await r.json();if(!r.ok)throw Error(typeof j.detail==="string"?j.detail:"Tham số không hợp lệ");
+    $("v").textContent=j.verdict;$("v").className="verdict "+(j.n_defects?"bad":"ok");
+    $("sum").textContent=`${j.n_defects} lỗi, tổng ${j.total_points} điểm`;
+    const t=j.timing_ms;$("tm").textContent=`Tiền xử lý ${t.preprocess} ms, model ${t.inference} ms (${j.model})`;
+    $("im").src="data:image/png;base64,"+j.overlay_png;$("tb").replaceChildren();
+    $("out").hidden=false;
+    const go=x=>$("st").scrollTo({left:x*256/j.height-$("st").clientWidth/2,behavior:"smooth"});
+    j.defects.forEach((q,i)=>{const tr=$("tb").insertRow();
+      [`#${i+1}`,`${q.x}, ${q.y}`,q.area_px,q.length_mm,q.confidence.toFixed(2),q.points].forEach(c=>tr.insertCell().textContent=c);
+      tr.onclick=()=>go(q.x+q.w/2)});
+    if(j.defects[0])$("im").onload=()=>go(j.defects[0].x+j.defects[0].w/2);
+  }catch(err){$("msg").textContent=err.message}
+  $("go").disabled=false;$("go").textContent="Kiểm tra";
+};
+</script>
+</html>

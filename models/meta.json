@@ -1,0 +1,13 @@
+{
+  "run": "improve_residual_s42",
+  "residual": true,
+  "threshold": 0.7,
+  "min_area": 4,
+  "parity": {
+    "images": 10,
+    "max_abs_logit_diff": 2.2411346435546875e-05,
+    "pixels_changed": 0,
+    "pixels_total": 10485760
+  },
+  "calibration_images": 47
+}
